@@ -1,0 +1,42 @@
+@layer components {
+  .card__due-date {
+    align-items: center;
+    color: var(--card-text-color);
+    display: flex;
+    flex-shrink: 0;
+    gap: 0.25ch;
+  }
+
+  .card__due-date-label {
+    align-items: center;
+    cursor: pointer;
+    display: flex;
+    gap: 0.5ch;
+  }
+
+  .card__due-date-input {
+    background: transparent;
+    border: 0;
+    color: inherit;
+    font: inherit;
+    font-size: var(--text-small);
+    font-weight: 600;
+    padding: 0;
+    text-transform: uppercase;
+
+    &:disabled {
+      opacity: 0.66;
+    }
+  }
+
+  .card__due-date-clear {
+    --btn-padding: 0.2em;
+    --icon-size: 0.8em;
+
+    opacity: 0.66;
+
+    &:hover {
+      opacity: 1;
+    }
+  }
+}

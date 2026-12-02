@@ -105,6 +105,7 @@ Rails.application.routes.draw do
       resource :board
       resource :closure
       resource :column
+      resource :due_date, only: %i[ update destroy ]
       resource :goldness
       resource :image
       resource :not_now

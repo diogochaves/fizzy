@@ -1,0 +1,1 @@
+<%= turbo_stream.replace [ @card, :due_date ], partial: "cards/display/perma/due_date", method: :morph, locals: { card: @card } %>

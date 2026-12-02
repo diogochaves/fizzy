@@ -72,6 +72,17 @@ class CardsControllerTest < ActionDispatch::IntegrationTest
     assert_select "form[action=?] button[hidden]", card_self_assignment_path(card), text: "Assign to me"
   end
 
+  test "show renders the due date field" do
+    card = cards(:logo)
+    card.update_column :due_on, Date.new(2026, 12, 10)
+
+    get card_path(card)
+    assert_response :success
+
+    assert_select "##{dom_id(card, :due_date)} input[type=date][value=?]", "2026-12-10"
+    assert_select "##{dom_id(card, :due_date)} form[action=?]", card_due_date_path(card)
+  end
+
   test "show renders inline code in title" do
     card = cards(:logo)
     card.update_column :title, "Fix the `bug` in production"
