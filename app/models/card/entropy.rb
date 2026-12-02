@@ -3,7 +3,8 @@ class Card::Entropy
 
   class << self
     def for(card)
-      return unless card.last_active_at
+      # A due date is a promise made on purpose, so a dated card never decays on its own.
+      return if card.last_active_at.nil? || card.dated?
 
       new(card, card.auto_postpone_period)
     end

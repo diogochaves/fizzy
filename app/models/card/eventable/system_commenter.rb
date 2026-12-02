@@ -36,6 +36,8 @@ class Card::Eventable::SystemCommenter
         "#{creator_name} <strong>moved</strong> this to “#{column}”"
       when "card_sent_back_to_triage"
         "#{creator_name} <strong>moved</strong> this back to “Maybe?”"
+      when "card_due_date_changed"
+        due_date_change
       end
     end
 
@@ -65,5 +67,17 @@ class Card::Eventable::SystemCommenter
 
     def column
       h event.particulars.dig("particulars", "column")
+    end
+
+    def due_date_change
+      old_due_on, new_due_on = event.due_dates
+
+      if new_due_on.nil?
+        "#{creator_name} <strong>removed the due date</strong> (was #{old_due_on&.to_fs(:long_ordinal)})."
+      elsif old_due_on.nil?
+        "#{creator_name} <strong>set the due date</strong> to #{new_due_on.to_fs(:long_ordinal)}."
+      else
+        "#{creator_name} <strong>changed the due date</strong> from #{old_due_on.to_fs(:long_ordinal)} to #{new_due_on.to_fs(:long_ordinal)}."
+      end
     end
 end

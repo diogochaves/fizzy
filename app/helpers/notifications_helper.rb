@@ -21,6 +21,7 @@ module NotificationsHelper
     when "card_board_changed" then "Moved by #{creator}"
     when "card_triaged" then "Moved to #{event.particulars.dig("particulars", "column")} by #{creator}"
     when "card_sent_back_to_triage" then "Moved back to Maybe? by #{creator}"
+    when "card_due_date_changed" then event.due_dates.last ? "Due date changed by #{creator}" : "Due date removed by #{creator}"
     when "comment_created" then comment_notification_body(event)
     else creator
     end

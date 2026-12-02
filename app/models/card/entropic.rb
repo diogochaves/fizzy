@@ -4,7 +4,7 @@ module Card::Entropic
   included do
     scope :postponing_soon, -> do
       now = Time.now
-      active
+      active.undated
         .joins(board: :account)
         .left_outer_joins(board: :entropy)
         .joins("LEFT OUTER JOIN entropies AS account_entropies ON account_entropies.account_id = accounts.id AND account_entropies.container_type = 'Account' AND account_entropies.container_id = accounts.id")
@@ -26,7 +26,7 @@ module Card::Entropic
 
       Account.find_each do |account|
         account.boards.includes(:entropy).group_by(&:auto_postpone_period).each do |period, boards|
-          account.cards.active
+          account.cards.active.undated
             .where(board_id: boards.map(&:id))
             .where(last_active_at: ..(as_of - period))
             .find_each do |card|

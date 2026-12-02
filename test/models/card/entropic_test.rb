@@ -59,6 +59,24 @@ class Card::EntropicTest < ActiveSupport::TestCase
     assert_not cards(:shipping).reload.postponed?
   end
 
+  test "auto postpone all due skips dated cards, even overdue ones" do
+    cards(:logo).update!(due_on: 1.week.ago.to_date)
+    cards(:logo).update!(last_active_at: 1.day.ago - entropies(:writebook_board).auto_postpone_period)
+
+    Card.auto_postpone_all_due
+
+    assert_not cards(:logo).reload.postponed?
+    assert_nil cards(:logo).entropy
+  end
+
+  test "postponing soon scope skips dated cards" do
+    cards(:logo).published!
+    cards(:logo).update!(due_on: 1.month.from_now.to_date)
+    cards(:logo).update!(last_active_at: entropies(:writebook_board).auto_postpone_period.seconds.ago + 2.days)
+
+    assert_not_includes Card.postponing_soon, cards(:logo)
+  end
+
   test "postponing soon scope" do
     cards(:logo, :shipping).each(&:published!)
 

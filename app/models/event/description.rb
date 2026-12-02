@@ -79,6 +79,8 @@ class Event::Description
         triaged_sentence(creator, card_title)
       when "card_sent_back_to_triage"
         %(#{creator} moved #{card_title} back to "Maybe?")
+      when "card_due_date_changed"
+        due_date_sentence(creator, card_title)
       end
     end
 
@@ -104,6 +106,14 @@ class Event::Description
 
     def triaged_sentence(creator, card_title)
       %(#{creator} moved #{card_title} to "#{column}")
+    end
+
+    def due_date_sentence(creator, card_title)
+      if new_due_on = event.due_dates.last
+        "#{creator} set #{card_title} due on #{new_due_on.to_fs(:long_ordinal)}"
+      else
+        "#{creator} removed the due date from #{card_title}"
+      end
     end
 
     def assignee_names

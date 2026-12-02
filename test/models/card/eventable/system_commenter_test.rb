@@ -33,6 +33,20 @@ class Card::Eventable::SystemCommenterTest < ActiveSupport::TestCase
     end
   end
 
+  test "card_due_date_changed when setting, changing and removing the date" do
+    assert_system_comment "David set the due date to December 10th, 2026" do
+      @card.update! due_on: Date.new(2026, 12, 10)
+    end
+
+    assert_system_comment "David changed the due date from December 10th, 2026 to December 12th, 2026" do
+      @card.update! due_on: Date.new(2026, 12, 12)
+    end
+
+    assert_system_comment "David removed the due date \\(was December 12th, 2026\\)" do
+      @card.update! due_on: nil
+    end
+  end
+
   test "escapes html in comment body" do
     users(:david).update! name: "<em>Injected</em>"
     Current.session = sessions(:david)

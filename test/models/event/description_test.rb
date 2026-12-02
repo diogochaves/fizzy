@@ -81,6 +81,15 @@ class Event::DescriptionTest < ActiveSupport::TestCase
     assert_not_includes description.to_plain_text, "Tom &amp;amp; Jerry"
   end
 
+  test "due date changed description" do
+    event = events(:logo_published)
+    event.update_columns(action: "card_due_date_changed", particulars: { "particulars" => { "old_due_on" => nil, "new_due_on" => "2026-12-10" } })
+    assert_includes event.description_for(users(:david)).to_plain_text, "due on December 10th, 2026"
+
+    event.update_columns(particulars: { "particulars" => { "old_due_on" => "2026-12-10", "new_due_on" => nil } })
+    assert_includes event.description_for(users(:david)).to_plain_text, "removed the due date from"
+  end
+
   test "to_html escapes old title in renamed description" do
     event = events(:logo_published)
     event.update_columns(action: "card_title_changed", particulars: { "particulars" => { "old_title" => "Tom & Jerry" } })

@@ -9,6 +9,13 @@ module Event::Particulars
     @assignees ||= User.where id: assignee_ids
   end
 
+  # The dates a card_due_date_changed event moved between, either of them nil
+  # when the date was set for the first time or removed.
+  def due_dates
+    nested = particulars.dig("particulars") || {}
+    nested.values_at("old_due_on", "new_due_on").map { |day| Date.iso8601(day) if day.present? }
+  end
+
   def api_particulars
     nested = particulars.dig("particulars") || {}
 
@@ -21,6 +28,8 @@ module Event::Particulars
       { "old_title" => nested["old_title"].to_s, "new_title" => nested["new_title"].to_s }
     when "card_triaged"
       { "column" => nested["column"].to_s }
+    when "card_due_date_changed"
+      { "old_due_on" => nested["old_due_on"], "new_due_on" => nested["new_due_on"] }
     else
       {}
     end

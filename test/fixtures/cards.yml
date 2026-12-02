@@ -5,7 +5,6 @@ logo:
   creator: david_uuid
   column: writebook_triage_uuid
   title: The logo isn't big enough
-  due_on: <%= 3.days.from_now %>
   created_at: <%= 1.week.ago %>
   status: published
   last_active_at: <%= 1.week.ago %>
