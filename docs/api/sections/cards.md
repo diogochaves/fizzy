@@ -44,6 +44,7 @@ __Response:__
     "has_attachments": false,
     "tags": ["programming"],
     "golden": false,
+    "due_on": null,
     "last_active_at": "2025-12-05T19:38:48.553Z",
     "created_at": "2025-12-05T19:38:48.540Z",
     "url": "http://app.fizzy.localhost:3006/897362094/cards/4",
@@ -98,6 +99,7 @@ __Response:__
   "tags": ["programming"],
   "closed": false,
   "golden": false,
+  "due_on": "2025-12-12",
   "last_active_at": "2025-12-05T19:38:48.553Z",
   "created_at": "2025-12-05T19:38:48.540Z",
   "url": "http://app.fizzy.localhost:3006/897362094/cards/4",
@@ -166,6 +168,7 @@ Creates a new card in a board.
 | `status` | string | No | Initial status: `published` (default), `drafted` |
 | `image` | file | No | Header image for the card |
 | `tag_ids` | array | No | Array of tag IDs to apply to the card |
+| `due_on` | date | No | The day the card is due (`YYYY-MM-DD`) |
 | `created_at` | datetime | No | Override creation timestamp (ISO 8601 format) |
 | `last_active_at` | datetime | No | Override last activity timestamp (ISO 8601 format) |
 
@@ -195,6 +198,7 @@ Updates a card.
 | `status` | string | No | Card status: `drafted`, `published` |
 | `image` | file | No | Header image for the card |
 | `tag_ids` | array | No | Array of tag IDs to apply to the card |
+| `due_on` | date | No | The day the card is due (`YYYY-MM-DD`), or `null` to remove it |
 | `last_active_at` | datetime | No | Override last activity timestamp (ISO 8601 format) |
 
 __Request:__
@@ -342,6 +346,36 @@ Returns `204 No Content` on success.
 ## `DELETE /:account_slug/cards/:card_number/goldness`
 
 Removes golden status from a card.
+
+__Response:__
+
+Returns `204 No Content` on success.
+
+## `PUT /:account_slug/cards/:card_number/due_date`
+
+Sets the day a card is due. A dated card is never auto-postponed.
+
+| Parameter | Type | Required | Description |
+|-----------|------|----------|-------------|
+| `due_on` | date | Yes | The day the card is due (`YYYY-MM-DD`); blank removes it |
+
+__Request:__
+
+```json
+{
+  "card": {
+    "due_on": "2025-12-12"
+  }
+}
+```
+
+__Response:__
+
+Returns `204 No Content` on success.
+
+## `DELETE /:account_slug/cards/:card_number/due_date`
+
+Removes a card's due date.
 
 __Response:__
 

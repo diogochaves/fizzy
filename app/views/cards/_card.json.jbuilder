@@ -10,6 +10,7 @@ json.cache! card do
   json.closed card.closed?
   json.postponed card.postponed?
   json.golden card.golden?
+  json.due_on card.due_on&.iso8601
   json.last_active_at card.last_active_at.utc
   json.created_at card.created_at.utc
 
