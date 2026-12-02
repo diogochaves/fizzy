@@ -88,4 +88,31 @@
       --icon-size: 1.1em;
     }
   }
+
+  .card__recurrence {
+    align-items: center;
+    display: flex;
+    gap: 0.3ch;
+    margin-inline-start: 0.5ch;
+
+    .icon {
+      --icon-size: 0.85em;
+    }
+  }
+
+  .card__recurrence--none {
+    opacity: 0.65;
+  }
+
+  .card__recurrence-select {
+    appearance: none;
+    background: transparent;
+    border: 0;
+    color: inherit;
+    cursor: pointer;
+    field-sizing: content;
+    font: inherit;
+    padding: 0;
+    text-transform: uppercase;
+  }
 }

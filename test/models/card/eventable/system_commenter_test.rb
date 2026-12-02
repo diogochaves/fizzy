@@ -47,6 +47,16 @@ class Card::Eventable::SystemCommenterTest < ActiveSupport::TestCase
     end
   end
 
+  test "card_recurred" do
+    @card.update_columns due_on: Date.new(2026, 12, 5), recurrence_unit: "week", recurrence_interval: 1
+
+    travel_to Date.new(2026, 12, 6) do
+      assert_system_comment "David did this on December 6th, 2026. Next time: December 13th, 2026." do
+        @card.close
+      end
+    end
+  end
+
   test "escapes html in comment body" do
     users(:david).update! name: "<em>Injected</em>"
     Current.session = sessions(:david)

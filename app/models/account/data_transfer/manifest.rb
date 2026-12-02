@@ -38,9 +38,10 @@ class Account::DataTransfer::Manifest
         # instance, not account data, so it stays behind. Its creator travels,
         # and is absent from exports made before webhooks recorded one.
         record_set_for(::Webhook, attributes: ::Webhook.column_names - %w[ created_via_id ], optional_attributes: %w[ creator_id ]),
+        *record_sets_for(::Access),
+        # Exports made before cards could repeat lack its columns.
+        record_set_for(::Card, optional_attributes: %w[ recurrence_unit recurrence_interval ]),
         *record_sets_for(
-          ::Access,
-          ::Card,
           ::Comment,
           ::Step,
           ::Assignment,

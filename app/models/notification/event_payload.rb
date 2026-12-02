@@ -46,6 +46,8 @@ class Notification::EventPayload < Notification::DefaultPayload
       "Moved to Not Now by #{event.creator.name}"
     when "card_auto_postponed"
       "Moved to Not Now due to inactivity"
+    when "card_recurred"
+      "Done by #{event.creator.name}, next due #{event.recurrence_dates.last&.to_fs(:long_ordinal)}"
     when "card_due_date_changed"
       if new_due_on = event.due_dates.last
         "Due #{new_due_on.to_fs(:long_ordinal)}, set by #{event.creator.name}"

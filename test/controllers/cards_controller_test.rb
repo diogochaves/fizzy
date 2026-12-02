@@ -284,6 +284,16 @@ class CardsControllerTest < ActionDispatch::IntegrationTest
     assert_nil @response.parsed_body["due_on"]
   end
 
+  test "create as JSON with a due date that repeats" do
+    post board_cards_path(boards(:writebook)),
+      params: { card: { title: "Water the plants", due_on: "2026-12-05", recurrence_unit: "week", recurrence_interval: 1 } },
+      as: :json
+    assert_response :created
+
+    assert_equal({ "unit" => "week", "interval" => 1 }, @response.parsed_body["recurrence"])
+    assert Card.last.recurring?
+  end
+
   test "create as JSON with custom created_at" do
     custom_time = Time.utc(2024, 1, 15, 10, 30, 0)
 

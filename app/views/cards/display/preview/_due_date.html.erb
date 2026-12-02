@@ -4,5 +4,6 @@
                 due_date_today_class: "card__due--today", due_date_overdue_class: "card__due--overdue" } do %>
     <%= icon_tag "calendar" %>
     <span data-due-date-target="label">Due <%= card.due_on.strftime("%b %-d") %></span>
+    <%= icon_tag "repeat", title: card.recurrence_description.capitalize if card.recurring? %>
   <% end %>
 <% end %>

@@ -45,6 +45,7 @@ __Response:__
     "tags": ["programming"],
     "golden": false,
     "due_on": null,
+    "recurrence": null,
     "last_active_at": "2025-12-05T19:38:48.553Z",
     "created_at": "2025-12-05T19:38:48.540Z",
     "url": "http://app.fizzy.localhost:3006/897362094/cards/4",
@@ -100,6 +101,7 @@ __Response:__
   "closed": false,
   "golden": false,
   "due_on": "2025-12-12",
+  "recurrence": { "unit": "week", "interval": 1 },
   "last_active_at": "2025-12-05T19:38:48.553Z",
   "created_at": "2025-12-05T19:38:48.540Z",
   "url": "http://app.fizzy.localhost:3006/897362094/cards/4",
@@ -169,6 +171,8 @@ Creates a new card in a board.
 | `image` | file | No | Header image for the card |
 | `tag_ids` | array | No | Array of tag IDs to apply to the card |
 | `due_on` | date | No | The day the card is due (`YYYY-MM-DD`) |
+| `recurrence_unit` | string | No | Repeats a dated card: `day`, `week`, `month` or `year` |
+| `recurrence_interval` | integer | No | How many units between times, `1` by default |
 | `created_at` | datetime | No | Override creation timestamp (ISO 8601 format) |
 | `last_active_at` | datetime | No | Override last activity timestamp (ISO 8601 format) |
 
@@ -198,7 +202,9 @@ Updates a card.
 | `status` | string | No | Card status: `drafted`, `published` |
 | `image` | file | No | Header image for the card |
 | `tag_ids` | array | No | Array of tag IDs to apply to the card |
-| `due_on` | date | No | The day the card is due (`YYYY-MM-DD`), or `null` to remove it |
+| `due_on` | date | No | The day the card is due (`YYYY-MM-DD`), or `null` to remove it (and its recurrence) |
+| `recurrence_unit` | string | No | Repeats a dated card: `day`, `week`, `month` or `year`; `null` stops it |
+| `recurrence_interval` | integer | No | How many units between times, `1` by default |
 | `last_active_at` | datetime | No | Override last activity timestamp (ISO 8601 format) |
 
 __Request:__
@@ -375,7 +381,39 @@ Returns `204 No Content` on success.
 
 ## `DELETE /:account_slug/cards/:card_number/due_date`
 
-Removes a card's due date.
+Removes a card's due date, and with it any recurrence.
+
+__Response:__
+
+Returns `204 No Content` on success.
+
+## `PUT /:account_slug/cards/:card_number/recurrence`
+
+Makes a dated card repeat. Closing a repeating card doesn't close it: it records a
+`card_recurred` event and moves the due date on by the interval, counted from the day it
+was closed.
+
+| Parameter | Type | Required | Description |
+|-----------|------|----------|-------------|
+| `recurrence` | string | Yes | Interval and unit, as `"1 week"` or `"6 month"`; blank stops it |
+
+__Request:__
+
+```json
+{
+  "card": {
+    "recurrence": "6 month"
+  }
+}
+```
+
+__Response:__
+
+Returns `204 No Content` on success.
+
+## `DELETE /:account_slug/cards/:card_number/recurrence`
+
+Stops a card from repeating. Its due date stays.
 
 __Response:__
 

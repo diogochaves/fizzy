@@ -21,6 +21,14 @@
     <% end %>
 
     <% if card.dated? && !card.closed? %>
+      <%= form_with url: card_recurrence_path(card), method: :patch, scope: :card,
+            class: token_list("card__recurrence", "card__recurrence--none": !card.recurring?),
+            data: { controller: "form", action: "change->form#submit" } do |form| %>
+        <%= icon_tag "repeat" %>
+        <%= form.select :recurrence, options_for_select(recurrence_options_for(card), card.recurrence.to_s),
+              {}, class: "card__recurrence-select", aria: { label: "Repeat" } %>
+      <% end %>
+
       <%= button_to card_due_date_path(card), method: :delete, class: "btn btn--plain card__due-date-clear" do %>
         <%= icon_tag "close" %>
         <span class="for-screen-reader">Remove the due date</span>

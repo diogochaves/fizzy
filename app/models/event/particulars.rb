@@ -16,6 +16,12 @@ module Event::Particulars
     nested.values_at("old_due_on", "new_due_on").map { |day| Date.iso8601(day) if day.present? }
   end
 
+  # The day a card_recurred event was done, and the day it is due next.
+  def recurrence_dates
+    nested = particulars.dig("particulars") || {}
+    nested.values_at("completed_on", "next_due_on").map { |day| Date.iso8601(day) if day.present? }
+  end
+
   def api_particulars
     nested = particulars.dig("particulars") || {}
 
@@ -30,6 +36,8 @@ module Event::Particulars
       { "column" => nested["column"].to_s }
     when "card_due_date_changed"
       { "old_due_on" => nested["old_due_on"], "new_due_on" => nested["new_due_on"] }
+    when "card_recurred"
+      { "completed_on" => nested["completed_on"], "next_due_on" => nested["next_due_on"] }
     else
       {}
     end

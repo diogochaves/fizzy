@@ -10,7 +10,7 @@
 #
 # It's strongly recommended that you check this file into your version control system.
 
-ActiveRecord::Schema[8.2].define(version: 2026_10_19_150000) do
+ActiveRecord::Schema[8.2].define(version: 2026_12_02_150000) do
   create_table "accesses", id: :uuid, charset: "utf8mb4", collation: "utf8mb4_0900_ai_ci", force: :cascade do |t|
     t.datetime "accessed_at"
     t.uuid "account_id", null: false
@@ -224,6 +224,8 @@ ActiveRecord::Schema[8.2].define(version: 2026_10_19_150000) do
     t.date "due_on"
     t.datetime "last_active_at", null: false
     t.bigint "number", null: false
+    t.integer "recurrence_interval"
+    t.string "recurrence_unit"
     t.string "status", default: "drafted", null: false
     t.string "title"
     t.datetime "updated_at", null: false

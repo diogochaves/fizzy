@@ -11,6 +11,7 @@ json.cache! card do
   json.postponed card.postponed?
   json.golden card.golden?
   json.due_on card.due_on&.iso8601
+  json.recurrence(card.recurring? ? { unit: card.recurrence_unit, interval: card.recurrence_interval } : nil)
   json.last_active_at card.last_active_at.utc
   json.created_at card.created_at.utc
 

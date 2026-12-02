@@ -38,6 +38,8 @@ class Card::Eventable::SystemCommenter
         "#{creator_name} <strong>moved</strong> this back to “Maybe?”"
       when "card_due_date_changed"
         due_date_change
+      when "card_recurred"
+        "#{creator_name} <strong>did this</strong> on #{completed_on&.to_fs(:long_ordinal)}. Next time: #{next_due_on&.to_fs(:long_ordinal)}."
       end
     end
 
@@ -67,6 +69,14 @@ class Card::Eventable::SystemCommenter
 
     def column
       h event.particulars.dig("particulars", "column")
+    end
+
+    def completed_on
+      event.recurrence_dates.first
+    end
+
+    def next_due_on
+      event.recurrence_dates.last
     end
 
     def due_date_change

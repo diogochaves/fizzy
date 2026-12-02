@@ -81,6 +81,8 @@ class Event::Description
         %(#{creator} moved #{card_title} back to "Maybe?")
       when "card_due_date_changed"
         due_date_sentence(creator, card_title)
+      when "card_recurred"
+        "#{creator} did #{card_title}, next due #{event.recurrence_dates.last&.to_fs(:long_ordinal)}"
       end
     end
 
