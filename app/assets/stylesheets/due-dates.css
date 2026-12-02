@@ -4,7 +4,13 @@
     color: var(--card-text-color);
     display: flex;
     flex-shrink: 0;
+    font-size: var(--text-small);
     gap: 0.25ch;
+    text-transform: uppercase;
+  }
+
+  .card__due-date--empty {
+    opacity: 0.65;
   }
 
   .card__due-date-label {
@@ -12,20 +18,38 @@
     cursor: pointer;
     display: flex;
     gap: 0.5ch;
+    position: relative;
+    white-space: nowrap;
+
+    &:focus-within {
+      outline: var(--focus-ring-size) solid var(--focus-ring-color);
+      outline-offset: var(--focus-ring-offset);
+    }
+
+    .icon {
+      --icon-size: 0.9em;
+    }
   }
 
+  /* The field covers its label so a click or tap lands on it, but isn't seen. */
   .card__due-date-input {
-    background: transparent;
-    border: 0;
-    color: inherit;
-    font: inherit;
-    font-size: var(--text-small);
-    font-weight: 600;
-    padding: 0;
-    text-transform: uppercase;
+    block-size: 100%;
+    cursor: pointer;
+    inline-size: 100%;
+    inset: 0;
+    opacity: 0;
+    position: absolute;
+
+    &::-webkit-calendar-picker-indicator {
+      block-size: 100%;
+      cursor: pointer;
+      inline-size: 100%;
+      inset: 0;
+      position: absolute;
+    }
 
     &:disabled {
-      opacity: 0.66;
+      cursor: default;
     }
   }
 
@@ -37,6 +61,31 @@
 
     &:hover {
       opacity: 1;
+    }
+  }
+
+  .card__due-date--today,
+  .card__due--today {
+    color: oklch(var(--lch-yellow-dark));
+  }
+
+  .card__due-date--overdue,
+  .card__due--overdue {
+    color: var(--color-negative);
+  }
+
+  .card__due {
+    align-items: center;
+    display: flex;
+    flex-shrink: 0;
+    font-size: var(--text-x-small);
+    font-weight: 600;
+    gap: 0.4ch;
+    text-transform: uppercase;
+    white-space: nowrap;
+
+    .icon {
+      --icon-size: 1.1em;
     }
   }
 }

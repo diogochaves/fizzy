@@ -80,6 +80,7 @@ class CardsControllerTest < ActionDispatch::IntegrationTest
     assert_response :success
 
     assert_select "##{dom_id(card, :due_date)} input[type=date][value=?]", "2026-12-10"
+    assert_select "##{dom_id(card, :due_date)} label", text: /Due\s+December 10/
     assert_select "##{dom_id(card, :due_date)} form[action=?]", card_due_date_path(card)
   end
 

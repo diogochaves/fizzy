@@ -1,11 +1,22 @@
+<%# The date reads as words, never as an empty mm/dd/yyyy: the real date field sits
+    invisibly over its label, which opens the native picker. %>
 <% if card.dated? || !card.closed? %>
-  <div id="<%= dom_id(card, :due_date) %>" class="card__due-date">
+  <%= tag.div id: dom_id(card, :due_date), class: token_list("card__due-date", "card__due-date--empty": !card.dated?),
+        data: { controller: ("due-date" unless card.closed?), due_date_day_value: card.due_on&.iso8601.to_s, due_date_style_value: "long",
+                due_date_today_class: "card__due-date--today", due_date_overdue_class: "card__due-date--overdue" } do %>
     <%= form_with url: card_due_date_path(card), method: :patch, scope: :card, class: "card__due-date-form",
-          data: { controller: "form", action: "change->form#submit" } do |form| %>
-      <label class="card__due-date-label" data-controller="tooltip">
+          data: { due_date_target: "form", action: "change->due-date#save focusout->due-date#saveNow" } do |form| %>
+      <label class="card__due-date-label">
         <%= icon_tag "calendar" %>
-        <span class="for-screen-reader">Due date</span>
-        <%= form.date_field :due_on, value: card.due_on, class: "card__due-date-input", disabled: card.closed? %>
+        <span data-due-date-target="label">
+          <% if card.dated? %>
+            Due <strong><%= card.due_on.strftime("%B %-d") %></strong>
+          <% else %>
+            Due date
+          <% end %>
+        </span>
+        <%= form.date_field :due_on, value: card.due_on, class: "card__due-date-input", disabled: card.closed?,
+              aria: { label: card.dated? ? "Change the due date" : "Add a due date" }, data: { action: "click->due-date#pick" } %>
       </label>
     <% end %>
 
@@ -15,5 +26,5 @@
         <span class="for-screen-reader">Remove the due date</span>
       <% end %>
     <% end %>
-  </div>
+  <% end %>
 <% end %>

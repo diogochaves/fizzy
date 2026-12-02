@@ -1,0 +1,8 @@
+<% if card.dated? && !card.closed? %>
+  <%= tag.span class: "card__due", title: card.due_on.to_fs(:long_ordinal),
+        data: { controller: "due-date", due_date_day_value: card.due_on.iso8601,
+                due_date_today_class: "card__due--today", due_date_overdue_class: "card__due--overdue" } do %>
+    <%= icon_tag "calendar" %>
+    <span data-due-date-target="label">Due <%= card.due_on.strftime("%b %-d") %></span>
+  <% end %>
+<% end %>

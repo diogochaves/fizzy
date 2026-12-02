@@ -10,6 +10,14 @@ class Boards::ColumnsControllerTest < ActionDispatch::IntegrationTest
     assert_response :success
   end
 
+  test "show marks dated cards with their due date" do
+    cards(:text).update_column :due_on, Date.new(2026, 12, 10)
+
+    get board_column_path(boards(:writebook), columns(:writebook_in_progress))
+
+    assert_select "##{dom_id(cards(:text), :article)} .card__due[data-due-date-day-value=?]", "2026-12-10", text: /Due Dec 10/
+  end
+
   test "create" do
     assert_difference -> { boards(:writebook).columns.count }, +1 do
       post board_columns_path(boards(:writebook)), params: { column: { name: "New Column" } }, as: :turbo_stream
